@@ -1,0 +1,933 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation Site - Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/growwpark_logo.jpg">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                screens: {
+                    'xs': '360px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                    '3xl': '1920px',
+                },
+                extend: {
+                    colors: {
+                        darkBg: '#030712',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+        .dark body {
+            background-color: #030712;
+            color: #f3f4f6;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
+        
+        #dark-knob, #rtl-knob, #dark-knob-mobile, #rtl-knob-mobile {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Mobile sub-menu transition */
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-submenu.open {
+            max-height: 200px;
+        }
+
+        /* FIXED: Improved sticky navigation */
+        .sticky-nav {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1000 !important;
+            width: 100% !important;
+        }
+
+        /* Add padding to body to prevent content from hiding under fixed nav */
+        body {
+            padding-top: 4rem; /* For mobile */
+        }
+        
+        @media (min-width: 768px) {
+            body {
+                padding-top: 5rem; /* For tablet */
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            body {
+                padding-top: 6rem; /* For desktop */
+            }
+        }
+
+        /* Responsive fixes for all devices */
+        @media (max-width: 1023px) {
+            .nav-link {
+                font-size: 1rem !important;
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            
+            .text-responsive-heading {
+                font-size: 2.5rem !important;
+                line-height: 1.1 !important;
+            }
+            
+            .text-responsive-subheading {
+                font-size: 1.5rem !important;
+            }
+            
+            .map-container {
+                height: 300px !important;
+                min-height: 300px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .text-responsive-heading {
+                font-size: 2rem !important;
+            }
+            
+            .text-responsive-subheading {
+                font-size: 1.25rem !important;
+            }
+            
+            .mobile-text-sm {
+                font-size: 0.875rem !important;
+            }
+            
+            .mobile-padding {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            
+            .map-container {
+                height: 250px !important;
+                min-height: 250px !important;
+            }
+        }
+
+        /* iPad Pro (1024-1366px) specific adjustments */
+        @media (min-width: 1024px) and (max-width: 1366px) {
+            .ipad-pro-nav .nav-link {
+                font-size: 0.85rem !important;
+                padding-left: 0.4rem !important;
+                padding-right: 0.4rem !important;
+            }
+            
+            .ipad-pro-nav .dropdown-btn {
+                font-size: 0.85rem !important;
+                padding-left: 0.4rem !important;
+                padding-right: 0.4rem !important;
+            }
+            
+            .container-responsive {
+                padding-left: 2rem !important;
+                padding-right: 2rem !important;
+            }
+            
+            /* Smaller logo for iPad Pro */
+            .logo-ipad {
+                font-size: 1.75rem !important;
+            }
+            
+            .contact-section-padding {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+        }
+
+        /* Prevent horizontal scroll */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Ensure containers don't overflow */
+        .container-responsive {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container-responsive {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container-responsive {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container-responsive {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container-responsive {
+                padding-left: 4rem;
+                padding-right: 4rem;
+            }
+        }
+
+        @media (min-width: 1536px) {
+            .container-responsive {
+                padding-left: 6rem;
+                padding-right: 6rem;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .container-responsive {
+                max-width: 1920px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        
+        /* Map responsive */
+        .map-container {
+            height: 100%;
+            min-height: 350px;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-darkBg">
+
+<!-- FIXED: Navigation is now properly sticky and stays on top -->
+<nav class="sticky-nav bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-sm transition-all duration-300 border-b border-gray-100 dark:border-gray-800">
+    <div class="container-responsive">
+        <div class="flex items-center justify-between h-16 md:h-20 lg:h-24">
+            
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse">
+                <span class="text-pink-600 dark:text-pink-500 text-2xl sm:text-3xl font-black tracking-tighter">
+                    Groww<span class="text-black">Weds</span>
+                </span>
+            </a>
+            </div>
+
+            <!-- Desktop Navigation - SHOWN on iPad Pro and above (1024px+) -->
+            <div class="hidden lg:flex flex-1 justify-center px-4 ipad-pro-nav">
+                <div class="flex items-center space-x-1 xl:space-x-2 rtl:space-x-reverse">
+                    
+                    <div class="relative">
+                        <button onclick="toggleHomeDropdown(event)" class="dropdown-btn flex items-center space-x-2 text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">
+                            <i class="fas fa-home text-sm"></i>
+                            <span>Home</span>
+                            <i class="fas fa-chevron-down text-xs mt-0.5 transition-transform duration-300" id="home-chevron"></i>
+                        </button>
+                        <div id="home-dropdown" class="hidden absolute left-0 mt-3 w-44 lg:w-48 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 py-2 z-50 animate-fadeIn">
+                            <a href="index.html" class="block mx-2 px-3 py-2 rounded-lg font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white transition-colors text-sm">Home 1</a>
+                            <a href="home2.html" class="block mx-2 px-3 py-2 rounded-lg font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white transition-colors text-sm">Home 2</a>
+                        </div>
+                    </div>
+
+                    <a href="about.html" class="nav-link text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">About</a>
+                    
+                    <a href="event.html" class=" nav-link bg-pink-500 text-white shadow-lg shadow-pink-500/30 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 ">Event</a>
+                    <a href="invitations.html" class="nav-link text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">Invitations</a>
+                    <a href="pricing.html" class="nav-link text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">Pricing</a>
+                    <a href="faq.html" class="nav-link text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">FAQ</a>
+                    <a href="contact.html" class="         nav-link text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">Contact</a>
+
+                    <div class="relative">
+                        <button onclick="toggleDashboardDropdown(event)" class="dropdown-btn flex items-center space-x-2 text-gray-700 dark:text-gray-300 font-semibold text-sm lg:text-base xl:text-lg py-2 px-2 lg:px-3 rounded-lg transition-all duration-300 hover:bg-pink-500 hover:text-white">
+                            <i class="fas fa-th-large text-sm"></i>
+                            <span>Dashboard</span>
+                            <i class="fas fa-chevron-down text-xs mt-0.5 transition-transform duration-300" id="dash-chevron"></i>
+                        </button>
+                        <div id="dashboard-dropdown" class="hidden absolute right-0 mt-3 w-44 lg:w-48 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 py-2 z-50 animate-fadeIn">
+                            <a href="user.html" class="block mx-2 px-3 py-2 rounded-lg font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white text-sm">User</a>
+                            <a href="admin.html" class="block mx-2 px-3 py-2 rounded-lg font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white text-sm">Admin</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 md:space-x-4 rtl:space-x-reverse">
+                <div class="hidden lg:flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="flex items-center space-x-4">
+    <div 
+        id="login-wrapper" 
+        class="group relative flex items-center bg-gray-100 dark:bg-gray-800 rounded-full cursor-pointer transition-all duration-500 ease-in-out p-1 pr-0 overflow-hidden h-10 shadow-sm"
+        style="width: 40px;"
+    >
+        <div 
+            onclick="toggleLoginMenu(event)"
+            class="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-pink-500 hover:text-white transition-all duration-300 shrink-0 z-20"
+        >
+            <i class="fas fa-user-circle text-lg lg:text-xl"></i>
+        </div>
+
+        <div 
+            id="login-links" 
+            class="ml-3 flex items-center space-x-2 opacity-0 -translate-x-4 transition-all duration-500 ease-in-out pointer-events-none whitespace-nowrap"
+        >
+            <a href="login.html" class="text-pink-500 font-bold hover:underline">Login</a>
+            <span class="text-gray-400">/</span>
+            <a href="login.html" class="text-pink-500 font-bold hover:underline">Signup</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleLoginMenu(event) {
+    // Stop event from bubbling if needed
+    event.stopPropagation();
+    
+    const wrapper = document.getElementById('login-wrapper');
+    const links = document.getElementById('login-links');
+
+    if (wrapper.style.width === '40px' || wrapper.style.width === '') {
+        // EXPAND: Show Login / Signup links
+        wrapper.style.width = '200px'; 
+        wrapper.classList.add('pr-4');
+        
+        links.classList.remove('opacity-0', '-translate-x-4', 'pointer-events-none');
+        links.classList.add('opacity-100', 'translate-x-0');
+    } else {
+        // COLLAPSE: Hide them
+        wrapper.style.width = '40px';
+        wrapper.classList.remove('pr-4');
+        
+        links.classList.add('opacity-0', '-translate-x-4', 'pointer-events-none');
+        links.classList.remove('opacity-100', 'translate-x-0');
+    }
+}
+
+// Optional: Outer click panna close aagura maari (User experience-ku nallathu)
+document.addEventListener('click', function(event) {
+    const wrapper = document.getElementById('login-wrapper');
+    const isClickInside = wrapper.contains(event.target);
+
+    if (!isClickInside && wrapper.style.width !== '40px') {
+        toggleLoginMenu(event);
+    }
+});
+</script>
+
+                    <button id="rtl-toggle" onclick="toggleRTL()" class="relative w-11 h-6 lg:w-12 lg:h-6 flex items-center bg-gray-200 dark:bg-gray-700 rounded-full p-1 cursor-pointer transition-all overflow-hidden border border-gray-300 dark:border-gray-600">
+                        <div id="rtl-knob" class="absolute left-1 w-4 h-4 bg-white rounded-full shadow-md flex items-center justify-center z-10">
+                            <span class="text-[7px] font-bold text-gray-800 leading-none">LTR</span>
+                        </div>
+                        <div class="flex w-full justify-between px-1 text-gray-400">
+                            <i class="fas fa-align-left text-[8px]"></i>
+                            <i class="fas fa-align-right text-[8px]"></i>
+                        </div>
+                    </button>
+
+                    <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="relative w-11 h-6 lg:w-12 lg:h-6 flex items-center bg-gray-200 dark:bg-gray-700 rounded-full p-1 cursor-pointer transition-all overflow-hidden border border-gray-300 dark:border-gray-600">
+                        <div id="dark-knob" class="absolute left-1 w-4 h-4 bg-white rounded-full shadow-md flex items-center justify-center z-10">
+                            <i id="dark-icon-desktop" class="fas fa-sun text-yellow-500 text-[8px]"></i>
+                        </div>
+                        <div class="flex w-full justify-between px-1 text-gray-400">
+                            <i class="fas fa-sun text-[8px]"></i>
+                            <i class="fas fa-moon text-[8px]"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button - HIDDEN on iPad Pro (1024px+) -->
+                <button id="mobile-menu-button" class="lg:hidden p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-xl md:text-2xl focus:outline-none transition-all">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu - HIDDEN on iPad Pro (1024px+) -->
+        <div id="mobile-menu" class="lg:hidden hidden py-4 border-t border-gray-100 dark:border-gray-700 space-y-2 animate-fadeIn max-h-[85vh] overflow-y-auto">
+            
+            <div class="px-2">
+                <button onclick="toggleMobileSubMenu('mobile-home-list', 'mobile-home-chevron')" class="w-full flex items-center justify-between text-gray-700 dark:text-gray-300 font-bold py-3 px-4 rounded-xl hover:bg-pink-500 dark:hover:bg-gray-800 transition-all">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-home text-pink-500"></i>
+                        <span>Home</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-xs transition-transform duration-300" id="mobile-home-chevron"></i>
+                </button>
+                <div id="mobile-home-list" class="mobile-submenu flex flex-col space-y-1 ml-6 border-l-2 border-pink-100 dark:border-gray-700 pl-4">
+                    <a href="index.html" class="block py-3 px-4 rounded-xl font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white">Home 1</a>
+                    <a href="home2.html" class="block py-3 px-4 rounded-xl font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white">Home 2</a>
+                </div>
+            </div>
+
+            <a href="about.html" class="block text-gray-700 dark:text-gray-300 font-bold py-3 px-4 mx-2 rounded-xl hover:bg-pink-500 hover:text-white ">About</a>
+            
+            <a href="event.html" class="  block bg-pink-500 text-white shadow-lg shadow-pink-500/20 font-bold py-3 px-4 mx-2 rounded-xl  hover:bg-pink-500 hover:text-white  ">Event</a>
+            <a href="invitations.html" class="block text-gray-700 dark:text-gray-300 font-bold py-3 px-4 mx-2 rounded-xl hover:bg-pink-500 hover:text-white">Invitations</a>
+            <a href="pricing.html" class="block text-gray-700 dark:text-gray-300 font-bold py-3 px-4 mx-2 rounded-xl hover:bg-pink-500 hover:text-white">Pricing</a>
+            <a href="faq.html" class="block text-gray-700 dark:text-gray-300 font-bold py-3 px-4 mx-2 rounded-xl hover:bg-pink-500 hover:text-white">FAQ</a>
+            <a href="contact.html" class="           block text-gray-700 dark:text-gray-300 font-bold py-3 px-4 mx-2 rounded-xl hover:bg-pink-500 hover:text-white">Contact</a>
+
+            <div class="px-2 border-t dark:border-gray-800 mt-2 pt-2">
+                <button onclick="toggleMobileSubMenu('mobile-dash-list', 'mobile-dash-chevron')" class="w-full flex items-center justify-between text-gray-700 dark:text-gray-300 font-bold py-3 px-4 rounded-xl hover:bg-pink-500 dark:hover:bg-gray-800 transition-all">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-th-large text-pink-500"></i>
+                        <span>Dashboard</span>
+                    </div>
+                    <i class="fas fa-chevron-down text-xs transition-transform duration-300" id="mobile-dash-chevron"></i>
+                </button>
+                <div id="mobile-dash-list" class="mobile-submenu flex flex-col space-y-1 ml-6 border-l-2 border-pink-100 dark:border-gray-700 pl-4">
+                    <a href="user.html" class="block py-3 px-4 rounded-xl font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white">User</a>
+                    <a href="admin.html" class="block py-3 px-4 rounded-xl font-bold text-gray-700 dark:text-gray-300 hover:bg-pink-500 hover:text-white">Admin</a>
+                </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t dark:border-gray-700 space-y-4 px-4">
+                <a href="login.html" class="flex items-center space-x-3 text-pink-600 font-bold py-2"><i class="fas fa-user-circle text-lg"></i><span>Login / Sign Up</span></a>
+                
+                <div class="flex items-center justify-between py-2">
+                    <span id="dark-label-mobile" class="font-bold text-gray-700 dark:text-gray-300 uppercase text-xs">Light Mode</span>
+                    <button onclick="toggleDarkMode()" class="relative w-12 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1">
+                        <div id="dark-knob-mobile" class="w-4 h-4 bg-white rounded-full shadow-md flex items-center justify-center">
+                            <i id="dark-icon-mobile" class="fas fa-sun text-[8px] text-yellow-500"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between py-2">
+                    <span id="rtl-label-mobile" class="font-bold text-gray-700 dark:text-gray-300 uppercase text-xs">LTR Mode</span>
+                    <button onclick="toggleRTL()" class="relative w-12 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1">
+                        <div id="rtl-knob-mobile" class="w-4 h-4 bg-white rounded-full shadow-md"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // --- DESKTOP DROPDOWN ---
+    function toggleHomeDropdown(e) {
+        e.stopPropagation();
+        const menu = document.getElementById('home-dropdown');
+        menu.classList.toggle('hidden');
+        document.getElementById('home-chevron').classList.toggle('rotate-180');
+        document.getElementById('dashboard-dropdown').classList.add('hidden');
+        document.getElementById('dash-chevron').classList.remove('rotate-180');
+    }
+
+    function toggleDashboardDropdown(e) {
+        e.stopPropagation();
+        const menu = document.getElementById('dashboard-dropdown');
+        menu.classList.toggle('hidden');
+        document.getElementById('dash-chevron').classList.toggle('rotate-180');
+        document.getElementById('home-dropdown').classList.add('hidden');
+        document.getElementById('home-chevron').classList.remove('rotate-180');
+    }
+
+    // --- MOBILE SUB-MENU (Accordion) ---
+    function toggleMobileSubMenu(listId, chevronId) {
+        const list = document.getElementById(listId);
+        const chevron = document.getElementById(chevronId);
+        list.classList.toggle('open');
+        chevron.classList.toggle('rotate-180');
+    }
+
+    // --- NIGHT MODE & RTL LOGIC ---
+    function toggleDarkMode() {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        localStorage.setItem('darkMode', html.classList.contains('dark'));
+        updateUI();
+    }
+
+    function toggleRTL() {
+        const html = document.documentElement;
+        const isRTL = html.getAttribute('dir') === 'rtl';
+        html.setAttribute('dir', isRTL ? 'ltr' : 'rtl');
+        localStorage.setItem('rtlMode', !isRTL);
+        updateUI();
+    }
+
+    function updateUI() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+
+        // Update Knobs
+        if (document.getElementById('dark-knob')) document.getElementById('dark-knob').style.transform = isDark ? 'translateX(1.3rem)' : 'translateX(0)';
+        if (document.getElementById('dark-icon-desktop')) document.getElementById('dark-icon-desktop').className = isDark ? 'fas fa-moon text-blue-400 text-[8px]' : 'fas fa-sun text-yellow-500 text-[8px]';
+        
+        if (document.getElementById('dark-knob-mobile')) {
+            document.getElementById('dark-knob-mobile').style.transform = isDark ? 'translateX(1.5rem)' : 'translateX(0)';
+            document.getElementById('dark-icon-mobile').className = isDark ? 'fas fa-moon text-blue-400 text-[8px]' : 'fas fa-sun text-yellow-500 text-[8px]';
+            document.getElementById('dark-label-mobile').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+        }
+
+        if (document.getElementById('rtl-knob')) {
+            document.getElementById('rtl-knob').style.transform = isRTL ? 'translateX(1.3rem)' : 'translateX(0)';
+            document.getElementById('rtl-knob').querySelector('span').textContent = isRTL ? 'RTL' : 'LTR';
+        }
+        if (document.getElementById('rtl-knob-mobile')) {
+            document.getElementById('rtl-knob-mobile').style.transform = isRTL ? 'translateX(1.5rem)' : 'translateX(0)';
+            document.getElementById('rtl-label-mobile').textContent = isRTL ? 'RTL Mode' : 'LTR Mode';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const mbBtn = document.getElementById('mobile-menu-button');
+        const mbMenu = document.getElementById('mobile-menu');
+        mbBtn.addEventListener('click', () => {
+            mbMenu.classList.toggle('hidden');
+            mbBtn.querySelector('i').classList.toggle('fa-bars');
+            mbBtn.querySelector('i').classList.toggle('fa-times');
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('rtlMode') === 'true') document.documentElement.setAttribute('dir', 'rtl');
+        updateUI();
+        
+        // Form submission handler
+        const contactForm = document.getElementById('wedding-contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will contact you soon.');
+                this.reset();
+            });
+        }
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-btn')) {
+                document.querySelectorAll('#home-dropdown, #dashboard-dropdown').forEach(d => {
+                    d.classList.add('hidden');
+                });
+                document.querySelectorAll('#home-chevron, #dash-chevron').forEach(c => {
+                    c.classList.remove('rotate-180');
+                });
+            }
+        });
+    });
+
+    window.onclick = function(e) {
+        if (!e.target.closest('.relative')) {
+            document.querySelectorAll('#home-dropdown, #dashboard-dropdown').forEach(d => d.classList.add('hidden'));
+            document.querySelectorAll('#home-chevron, #dash-chevron').forEach(c => c.classList.remove('rotate-180'));
+        }
+    }
+</script>
+
+
+
+
+<div class="bg-white dark:bg-gray-950 transition-colors duration-500 font-poppins">
+
+
+    <header class="relative w-full h-screen flex items-center justify-center text-center text-white overflow-hidden" style="font-family: 'Poppins', sans-serif;">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="images/event 1 imgs.avif" 
+             class="w-full h-full object-cover scale-105" alt="Hero Background">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+        <div class="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 px-6 max-w-5xl flex flex-col items-center">
+        
+        <div class="mb-5 py-1 px-4 border border-pink-500/30 rounded-full bg-pink-500/10 backdrop-blur-md">
+            <span class="text-pink-400 font-bold uppercase tracking-[0.3em] text-[9px] sm:text-[11px]">
+                Luxury Event Planners
+            </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-6xl font-black tracking-tight leading-[1.1] uppercase mb-6">
+            Crafting <span class="text-pink-500 italic">Unforgettable</span> <br class="hidden sm:block"> Experiences
+        </h1>
+
+        <p class="text-[11px] sm:text-sm md:text-base font-light opacity-90 tracking-wide max-w-2xl mx-auto leading-relaxed mb-10 px-2">
+            Experience the perfect synergy of **Traditional Soul** and **Modern Luxury**. 
+            From grand weddings to corporate galas, we don't just plan events—we curate memories 
+            with precision, elegance, and a touch of magic that lasts forever.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-5 items-center justify-center mb-12">
+            <a href="event-details.html" class="group relative px-8 py-3.5 bg-pink-600 hover:bg-white text-white hover:text-black transition-all duration-500 rounded-full shadow-lg overflow-hidden transform hover:-translate-y-1">
+                <span class="relative z-10 text-[10px] sm:text-xs uppercase font-black tracking-widest">event details</span>
+            </a>
+            <a href="#contact" class="text-[10px] sm:text-xs uppercase font-bold tracking-[0.2em] border-b border-white/30 pb-1 hover:border-pink-500 transition-colors">
+                Book Consultation
+            </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8 sm:gap-16 border-t border-white/10 pt-8 opacity-70">
+            <div class="flex flex-col">
+                <span class="text-sm sm:text-xl font-bold">10+</span>
+                <span class="text-[8px] sm:text-[10px] uppercase tracking-widest">Years</span>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-sm sm:text-xl font-bold">500+</span>
+                <span class="text-[8px] sm:text-[10px] uppercase tracking-widest">Events</span>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-sm sm:text-xl font-bold">100%</span>
+                <span class="text-[8px] sm:text-[10px] uppercase tracking-widest">Joy</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+    
+
+<main id="signature-events" class="min-h-screen flex items-center py-16 px-4 md:py-24 md:px-12 lg:px-24 bg-gray-50 dark:bg-black">
+    <div class="max-w-[1400px] mx-auto w-full">
+        
+        <div class="text-center mb-12 md:mb-16 space-y-3">
+            <span class="text-pink-500 uppercase tracking-[0.3em] text-[10px] md:text-xs font-bold block">Signature Moments</span>
+            <h2 class="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight">Curated Celebrations</h2>
+            <div class="w-20 h-1 bg-pink-500 mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+            
+            <div class="group relative bg-white dark:bg-gray-900 overflow-hidden rounded-[2rem] shadow-xl border border-gray-100 dark:border-gray-800 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div class="overflow-hidden h-64 md:h-72">
+                    <img src="images/event 3 imgs.avif" alt="Mehendi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="p-6 md:p-8 text-center">
+                    <p class="text-pink-500 text-[9px] tracking-[0.2em] uppercase font-bold mb-2">Floral & Vibrant</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">Mehendi Ceremony</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs md:text-sm leading-relaxed mb-6">A rhythmic afternoon filled with henna artistry and folk music.</p>
+                    <div class="pt-2">
+                        <a href="event-details.html" class="inline-block text-[10px] font-bold tracking-widest uppercase text-pink-600 border-b-2 border-transparent hover:border-pink-600 transition-all pb-1">VIEW DETAILS</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group relative bg-white dark:bg-gray-900 overflow-hidden rounded-[2rem] shadow-xl border border-gray-100 dark:border-gray-800 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div class="overflow-hidden h-64 md:h-72">
+                    <img src="images/event 4 imgs.avif" alt="Wedding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="p-6 md:p-8 text-center">
+                    <p class="text-pink-500 text-[9px] tracking-[0.2em] uppercase font-bold mb-2">Sacred & Royal</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">The Wedding</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs md:text-sm leading-relaxed mb-6">The divine union performed with Vedic rituals under roses.</p>
+                    <div class="pt-2">
+                        <a href="event-details.html" class="inline-block text-[10px] font-bold tracking-widest uppercase text-pink-600 border-b-2 border-transparent hover:border-pink-600 transition-all pb-1">VIEW DETAILS</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group relative bg-white dark:bg-gray-900 overflow-hidden rounded-[2rem] shadow-xl border border-gray-100 dark:border-gray-800 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+                <div class="overflow-hidden h-64 md:h-72">
+                    <img src="images/event 5 imgs.avif" alt="Reception" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="p-6 md:p-8 text-center">
+                    <p class="text-pink-500 text-[9px] tracking-[0.2em] uppercase font-bold mb-2">Cinematic & Glamorous</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">Grand Reception</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs md:text-sm leading-relaxed mb-6">An evening of celebration, gourmet dining, and toasts.</p>
+                    <div class="pt-2">
+                        <a href="event-details.html" class="inline-block text-[10px] font-bold tracking-widest uppercase text-pink-600 border-b-2 border-transparent hover:border-pink-600 transition-all pb-1">VIEW DETAILS</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;900&display=swap');
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    
+    /* Light Pink Glass Effect */
+    .glass-effect-light { 
+        background: rgba(255, 255, 255, 0.6); 
+        backdrop-filter: blur(10px); 
+        border: 1px solid rgba(236, 72, 153, 0.2); 
+    }
+</style>
+
+<section class="relative min-h-screen bg-rose-50 overflow-hidden font-poppins flex items-center">
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-pink-200/40 blur-[120px] rounded-full -mr-20"></div>
+    <div class="absolute bottom-0 left-0 w-1/4 h-1/2 bg-pink-100/60 blur-[100px] rounded-full -ml-20"></div>
+    
+    <div class="max-w-[1440px] mx-auto w-full px-6 py-12 lg:py-24 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="relative order-2 lg:order-1">
+                <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border border-pink-200 group">
+                    <img src="images/event 2 imag.webp" class="w-full h-[400px] md:h-[600px] object-cover transition-transform duration-1000 group-hover:scale-110" alt="Wedding Planning">
+                    <div class="absolute inset-0 bg-gradient-to-t from-pink-900/40 via-transparent to-transparent"></div>
+                    
+                    <div class="absolute bottom-6 left-6 right-6 glass-effect-light p-6 rounded-2xl grid grid-cols-3 gap-4 text-center shadow-lg">
+                        <div>
+                            <p class="text-pink-600 text-xl font-black">500+</p>
+                            <p class="text-[8px] text-gray-600 uppercase tracking-widest font-bold">Events</p>
+                        </div>
+                        <div class="border-x border-pink-200">
+                            <p class="text-pink-600 text-xl font-black">12+</p>
+                            <p class="text-[8px] text-gray-600 uppercase tracking-widest font-bold">Countries</p>
+                        </div>
+                        <div>
+                            <p class="text-pink-600 text-xl font-black">100%</p>
+                            <p class="text-[8px] text-gray-600 uppercase tracking-widest font-bold">Happy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8 order-1 lg:order-2">
+                <div class="space-y-4">
+                    <span class="inline-block px-3 py-1 bg-pink-600 text-white rounded-full text-[9px] font-bold uppercase tracking-[0.3em]">Premium Experience</span>
+                    <h2 class="text-4xl md:text-6xl font-black text-gray-900 leading-tight uppercase tracking-tighter">
+                        Mastering The <br> <span class="text-pink-600">Art Of Planning</span>
+                    </h2>
+                    <p class="text-xs md:text-sm text-gray-600 max-w-lg leading-relaxed font-medium">
+                        "We don't just organize events; we curate emotions and build memories that last a lifetime." From the first sketch to the final toast, we handle the complexity so you can enjoy the magic.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="glass-effect-light p-4 rounded-xl flex items-start space-x-3 shadow-sm border border-pink-100">
+                        <i class="fas fa-gem text-pink-500 mt-1 text-sm"></i>
+                        <div>
+                            <h4 class="text-gray-900 text-[11px] font-bold uppercase tracking-wider">Bespoke Venues</h4>
+                            <p class="text-gray-500 text-[9px] mt-1 font-medium">Exclusive access to royal palaces and private estates worldwide.</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect-light p-4 rounded-xl flex items-start space-x-3 shadow-sm border border-pink-100">
+                        <i class="fas fa-palette text-pink-500 mt-1 text-sm"></i>
+                        <div>
+                            <h4 class="text-gray-900 text-[11px] font-bold uppercase tracking-wider">Visual Design</h4>
+                            <p class="text-gray-500 text-[9px] mt-1 font-medium">Custom moodboards and 3D walkthroughs for every ceremony.</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect-light p-4 rounded-xl flex items-start space-x-3 shadow-sm border border-pink-100">
+                        <i class="fas fa-concierge-bell text-pink-500 mt-1 text-sm"></i>
+                        <div>
+                            <h4 class="text-gray-900 text-[11px] font-bold uppercase tracking-wider">Guest Concierge</h4>
+                            <p class="text-gray-500 text-[9px] mt-1 font-medium">Seamless travel and hospitality management for your VIPs.</p>
+                        </div>
+                    </div>
+                    <div class="glass-effect-light p-4 rounded-xl flex items-start space-x-3 shadow-sm border border-pink-100">
+                        <i class="fas fa-shield-alt text-pink-500 mt-1 text-sm"></i>
+                        <div>
+                            <h4 class="text-gray-900 text-[11px] font-bold uppercase tracking-wider">Risk Management</h4>
+                            <p class="text-gray-500 text-[9px] mt-1 font-medium">Comprehensive planning to ensure zero-glitch execution.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-6 pt-4">
+                    <a href="faq.html" class="w-full sm:w-auto inline-flex items-center justify-center px-10 py-4 bg-pink-600 text-white font-bold uppercase tracking-widest text-[9px] rounded-full hover:bg-gray-900 transition-all duration-500 shadow-xl group">
+                        GOT QUESTIONS? VIEW FAQ
+                        <i class="fas fa-arrow-right ml-3 text-[10px] group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                    <div class="text-left">
+                        <p class="text-gray-900 text-[10px] font-bold uppercase tracking-tighter">Instant Support</p>
+                        <p class="text-pink-600 text-[9px] font-bold">Chat with our lead planners 24/7</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    
+<section class="relative min-h-screen flex items-center justify-center py-12 md:py-20 overflow-hidden transition-colors duration-500" style="font-family: 'Poppins', sans-serif;">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="images/event 6 imgs.avif" 
+             class="w-full h-full object-cover" alt="Luxury Wedding Background">
+        <div class="absolute inset-0 bg-white/90 dark:bg-gray-950/90 backdrop-blur-[1px] transition-all duration-500"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10 items-stretch">
+            
+            <div class="group relative flex flex-col justify-center p-8 md:p-10 min-h-[400px] bg-white dark:bg-gray-900/40 backdrop-blur-xl rounded-[2.5rem] md:rounded-[4rem] shadow-2xl border border-gray-100 dark:border-white/10 hover:border-pink-500/50 transition-all duration-500 text-center">
+                <div class="mx-auto w-16 h-16 bg-pink-100 dark:bg-pink-900/40 flex items-center justify-center rounded-2xl text-pink-600 mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <i class="fas fa-gem text-2xl"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight mb-4">Premium <br> Quality</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm md:text-base leading-relaxed font-normal">
+                    Finest materials and handpicked partners ensuring your wedding feels truly royal in every single detail.
+                </p>
+            </div>
+
+            <div class="group relative flex flex-col justify-center p-8 md:p-10 min-h-[400px] bg-white dark:bg-gray-900/40 backdrop-blur-xl rounded-[2.5rem] md:rounded-[4rem] shadow-2xl border border-gray-100 dark:border-white/10 hover:border-pink-500/50 transition-all duration-500 text-center">
+                <div class="mx-auto w-16 h-16 bg-pink-100 dark:bg-pink-900/40 flex items-center justify-center rounded-2xl text-pink-600 mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <i class="fas fa-heart-circle-check text-2xl"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight mb-4">Trusted <br> Partners</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm md:text-base leading-relaxed font-normal">
+                    Our elite network of top-tier artists and coordinators delivering flawless perfection in perfect sync.
+                </p>
+            </div>
+
+            <div class="group relative flex flex-col justify-center p-8 md:p-10 min-h-[400px] bg-white dark:bg-gray-900/40 backdrop-blur-xl rounded-[2.5rem] md:rounded-[4rem] shadow-2xl border border-gray-100 dark:border-white/10 hover:border-pink-500/50 transition-all duration-500 text-center">
+                <div class="mx-auto w-16 h-16 bg-pink-100 dark:bg-pink-900/40 flex items-center justify-center rounded-2xl text-pink-600 mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <i class="fas fa-camera text-2xl"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white uppercase tracking-tight mb-4">Memorable <br> Moments</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm md:text-base leading-relaxed font-normal">
+                    Capturing every tear, laughter, and emotion with high-end cinematic precision that stays forever.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<footer class="w-full bg-pink-200 dark:bg-gray-950 text-gray-900 dark:text-gray-300 transition-colors duration-500 border-t border-pink-100 dark:border-gray-800">
+    
+    <div class="max-w-[1920px] mx-auto px-6 md:px-12 lg:px-24 py-16 grid gap-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+        
+        <div class="lg:col-span-1">
+            <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse">
+                <span class="text-pink-600 dark:text-pink-500 text-3xl font-black tracking-tighter">
+                    Groww<span class="text-black">Weds</span>
+                </span>
+            </a>
+
+            <p class="mt-4 text-sm md:text-base text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
+                Turning your dream wedding into a beautiful reality. We design, plan, and execute with perfection.
+            </p>
+
+            <div class="mt-6 flex gap-4">
+                <a href="#" target="_blank" class="w-10 h-10 grid place-items-center rounded-xl bg-white dark:bg-gray-800 border border-pink-100 dark:border-gray-700 text-pink-600 hover:bg-pink-600 hover:text-white transition-all duration-300 shadow-sm">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="#" target="_blank" class="w-10 h-10 grid place-items-center rounded-xl bg-white dark:bg-gray-800 border border-pink-100 dark:border-gray-700 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 shadow-sm">
+                    <i class="fab fa-youtube text-lg"></i>
+                </a>
+                <a href="#" target="_blank" class="w-10 h-10 grid place-items-center rounded-xl bg-white dark:bg-gray-800 border border-pink-100 dark:border-gray-700 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 shadow-sm">
+                    <i class="fab fa-linkedin-in text-lg"></i>
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-widest">
+                Highlights
+            </h3>
+            <ul class="space-y-3 text-sm md:text-base">
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Bride & Groom</a></li>
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Wedding Schedule</a></li>
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Venue & Location</a></li>
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Gift & Wishes</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-widest">
+                Wedding Circle
+            </h3>
+            <ul class="space-y-3 text-sm md:text-base">
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">About Couple</a></li>
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Family & Friends</a></li>
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">RSVP Details</a></li>
+                <li><a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Gallery</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-widest">
+                Quick Links
+            </h3>
+            <ul class="space-y-3 text-sm md:text-base">
+                <li><a href="index.html" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Home</a></li>
+                <li><a href="about.html" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">About</a></li>
+                <li><a href="event.html" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Event</a></li>
+                <li><a href="contact.html" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-widest">
+                Newsletter
+            </h3>
+            <p class="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                Stay updated with wedding trends and special moments!
+            </p>
+            <form class="space-y-3">
+                <input type="email" placeholder="Email Address" 
+                    class="w-full px-5 py-3 rounded-2xl bg-white dark:bg-gray-800 border border-pink-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 shadow-sm">
+                <button class="w-full py-3 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white font-black uppercase tracking-widest text-xs transition-all duration-300 shadow-lg shadow-pink-500/20">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="border-t border-pink-100 dark:border-gray-800">
+        <div class="max-w-[1920px] mx-auto px-6 py-8 flex flex-col md:flex-row gap-6 justify-between items-center text-xs md:text-sm font-medium">
+            <p class="text-gray-500 dark:text-gray-500 text-center md:text-left">© 2026 GrowwWeds Invitation — Crafted with Love & Perfection</p>
+            <div class="flex gap-8 text-gray-500 dark:text-gray-500">
+                <a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Terms of Use</a>
+                <a href="#" class="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Support</a>
+            </div>
+        </div>
+    </div>
+</footer>
+   
+</body>
+</html>
+
+

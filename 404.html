@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | GrowwWeds</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/growwpark_logo.jpg">
+    <style>
+        body { background-color: #fdf2f8; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+        
+        /* Floating Heart Animation */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #db2777, #831843);
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6 relative">
+
+    <div class="absolute top-20 left-10 text-pink-200 opacity-40 text-6xl animate-float"><i class="fas fa-heart"></i></div>
+    <div class="absolute bottom-20 right-20 text-pink-200 opacity-40 text-8xl animate-float" style="animation-delay: 2s;"><i class="fas fa-ring"></i></div>
+    <div class="absolute top-1/2 right-10 text-pink-100 opacity-30 text-[12rem]"><i class="fas fa-envelope-open-text"></i></div>
+
+    <div class="max-w-3xl w-full text-center relative z-10">
+        
+        <h1 class="text-[15rem] md:text-[22rem] font-black leading-none opacity-5 absolute -top-32 left-1/2 -translate-x-1/2 select-none text-pink-600">
+            404
+        </h1>
+
+        <div class="space-y-6">
+            <div class="relative inline-block mb-4">
+                <div class="w-32 h-32 md:w-44 md:h-44 bg-white rounded-[2.5rem] flex items-center justify-center mx-auto shadow-2xl border border-pink-50">
+                    <i class="fas fa-heart-broken text-pink-600 text-6xl md:text-7xl"></i>
+                </div>
+                <div class="absolute -bottom-4 -right-4 w-12 h-12 bg-pink-600 text-white rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <h2 class="text-4xl md:text-6xl font-black text-gray-900 tracking-tighter uppercase leading-tight">
+                Lost in <span class="gradient-text italic">Love?</span>
+            </h2>
+            
+            <p class="text-lg md:text-xl text-gray-500 font-medium italic max-w-lg mx-auto leading-relaxed mb-8">
+                "Oops! It seems this page took a wrong turn at the altar. Let's get you back to the celebration!"
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="index.html" class="w-full sm:w-auto px-10 py-4 bg-pink-600 text-white rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-pink-500/30 hover:bg-gray-900 transition-all transform hover:-translate-y-1">
+                    <i class="fas fa-home mr-2"></i> Back to Home
+                </a>
+                <button onclick="window.history.back()" class="w-full sm:w-auto px-10 py-4 border-2 border-pink-200 text-pink-700 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-white transition-all">
+                    Go Back
+                </button>
+            </div>
+
+            <p class="mt-12 text-sm text-gray-400 font-bold uppercase tracking-widest">
+                Redirecting to home in <span id="timer" class="text-pink-600">15</span> seconds...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Automatic Redirect Logic
+        let timeLeft = 15;
+        const timerElement = document.getElementById('timer');
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                window.location.href = "index.html"; 
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

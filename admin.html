@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowwWeds Admin | Premium Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/growwpark_logo.jpg">
+    <style>
+        body { font-family: 'Poppins', sans-serif; transition: all 0.3s ease; scroll-behavior: smooth; }
+        .sidebar-active { background: linear-gradient(135deg, #db2777, #ec4899); color: white !important; box-shadow: 0 10px 15px -3px rgba(219, 39, 119, 0.3); }
+        
+        /* Light sidebar styles */
+        .light-sidebar { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); color: #1f2937 !important; }
+        .light-sidebar .sidebar-active { background: linear-gradient(135deg, #db2777, #ec4899); color: white !important; }
+        .light-sidebar .text-gray-500 { color: #6b7280 !important; }
+        .light-sidebar .border-white\/5 { border-color: #e5e7eb !important; }
+        .light-sidebar .bg-white\/5 { background-color: rgba(0,0,0,0.03) !important; }
+        .light-sidebar .hover\:bg-white\/5:hover { background-color: rgba(0,0,0,0.05) !important; }
+        
+        /* Dark Mode Styles - FIXED */
+        .dark-mode { 
+            background-color: #0f172a !important; 
+            color: #e2e8f0 !important; 
+        }
+        
+        .dark-mode .light-sidebar { 
+            background: linear-gradient(180deg, #1e293b 0%, #334155 100%) !important; 
+            color: #e2e8f0 !important; 
+        }
+        
+        .dark-mode .light-sidebar .text-gray-500 { 
+            color: #94a3b8 !important; 
+        }
+        
+        .dark-mode .light-sidebar .border-white\/5,
+        .dark-mode .light-sidebar .border-gray-100 { 
+            border-color: #475569 !important; 
+        }
+        
+        .dark-mode .light-sidebar .bg-white\/5 { 
+            background-color: rgba(255,255,255,0.05) !important; 
+        }
+        
+        .dark-mode .light-sidebar .hover\:bg-white\/5:hover { 
+            background-color: rgba(255,255,255,0.08) !important; 
+        }
+        
+        .dark-mode .bg-white { 
+            background-color: #1e293b !important; 
+            color: #e2e8f0 !important; 
+            border-color: #475569 !important; 
+        }
+        
+        .dark-mode .text-gray-900,
+        .dark-mode .text-gray-800 { 
+            color: #f8fafc !important; 
+        }
+        
+        .dark-mode .text-gray-700,
+        .dark-mode .text-gray-600,
+        .dark-mode .text-gray-500 { 
+            color: #cbd5e1 !important; 
+        }
+        
+        .dark-mode .border-gray-100,
+        .dark-mode .border-gray-200 { 
+            border-color: #475569 !important; 
+        }
+        
+        .dark-mode nav.sticky { 
+            background-color: rgba(15, 23, 42, 0.9) !important; 
+            border-bottom-color: #475569 !important; 
+        }
+        
+        .dark-mode .bg-gray-50,
+        .dark-mode .bg-gray-100 {
+            background-color: #334155 !important;
+        }
+        
+        .dark-mode .divide-gray-100,
+        .dark-mode .divide-gray-200 {
+            border-color: #475569 !important;
+        }
+        
+        .dark-mode .hover\:bg-gray-100:hover,
+        .dark-mode .dark\:hover\:bg-gray-700:hover {
+            background-color: #475569 !important;
+        }
+        
+        .dark-mode .from-white,
+        .dark-mode .to-gray-50,
+        .dark-mode .to-pink-50,
+        .dark-mode .to-blue-50,
+        .dark-mode .to-green-50,
+        .dark-mode .to-yellow-50 {
+            background: linear-gradient(to bottom right, #1e293b, #0f172a) !important;
+        }
+        
+        .dark-mode .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        .dark-mode table,
+        .dark-mode thead,
+        .dark-mode tbody {
+            border-color: #475569 !important;
+        }
+        
+        .dark-mode th,
+        .dark-mode td {
+            border-color: #475569 !important;
+        }
+
+        /* Layout Switcher Logic */
+        .layout-left #sidebar { order: 1; position: relative; transform: none !important; }
+        .layout-left main { order: 2; margin-left: 0 !important; }
+        .layout-right #sidebar { order: 2; position: relative; transform: none !important; border-left: 1px solid #eee; border-right: none; }
+        .layout-right main { order: 1; margin-left: 0 !important; }
+        
+        /* Section Animation */
+        .section-content { display: none; animation: fadeIn 0.5s ease; }
+        .active-section { display: block; }
+        
+        /* Active layout button */
+        .layout-btn-active { background-color: #ec4899 !important; color: white !important; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (min-width: 1024px) {
+            .flex-container { display: flex; width: 100%; }
+        }
+        
+        /* Smooth transitions for all elements */
+        * {
+            transition: background-color 0.3s ease, 
+                       color 0.3s ease, 
+                       border-color 0.3s ease, 
+                       box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="sidebar-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+    <div class="flex-container min-h-screen">
+        
+        <aside id="sidebar" class="fixed inset-y-0 left-0 w-72 light-sidebar flex flex-col z-50 transition-all duration-500 -translate-x-full lg:translate-x-0 overflow-y-auto border-r border-gray-100">
+            
+            <div class="p-8 cursor-pointer" onclick="window.location.href='index.html'">
+                <h1 class="font-black text-2xl sm:text-3xl  tracking-tighter leading-none  transition-transform">
+                    <span class="text-pink-600 dark-mode:text-white">Groww</span><span class="  text-gray-900">Weds</span>
+                </h1>
+                
+            </div>
+
+            <nav class="mt-4 flex-grow space-y-1 px-4">
+                <p class="text-[10px] uppercase font-bold text-gray-500 px-4 mb-4 tracking-widest leading-none">Main Menu</p>
+                
+                <a href="#" onclick="showSection('dashboard')" class="nav-item group flex items-center px-4 py-3.5 text-sm font-medium rounded-2xl transition-all sidebar-active" id="nav-dashboard">
+                    <i class="fas fa-columns mr-3 opacity-70"></i> Dashboard
+                </a>
+                
+                <a href="#" onclick="showSection('weddings')" class="nav-item group flex items-center px-4 py-3.5 text-sm font-medium rounded-2xl transition-all text-gray-600 hover:bg-white/5" id="nav-weddings">
+                    <i class="fas fa-calendar-check mr-3 opacity-70"></i> Weddings
+                    <span class="ml-auto bg-pink-600 text-[10px] px-2 py-0.5 rounded-full text-white" id="wedding-count">8</span>
+                </a>
+
+                <a href="#" onclick="showSection('couples')" class="nav-item group flex items-center px-4 py-3.5 text-sm font-medium rounded-2xl transition-all text-gray-600 hover:bg-white/5" id="nav-couples">
+                    <i class="fas fa-heart mr-3 opacity-70"></i> Couples
+                    <span class="ml-auto bg-pink-600 text-[10px] px-2 py-0.5 rounded-full text-white" id="couple-count">48</span>
+                </a>
+
+                <a href="#" onclick="showSection('vendors')" class="nav-item group flex items-center px-4 py-3.5 text-sm font-medium rounded-2xl transition-all text-gray-600 hover:bg-white/5" id="nav-vendors">
+                    <i class="fas fa-camera mr-3 opacity-70"></i> Vendors
+                    <span class="ml-auto bg-pink-600 text-[10px] px-2 py-0.5 rounded-full text-white" id="vendor-count">42</span>
+                </a>
+
+                <a href="#" onclick="showSection('payments')" class="nav-item group flex items-center px-4 py-3.5 text-sm font-medium rounded-2xl transition-all text-gray-600 hover:bg-white/5" id="nav-payments">
+                    <i class="fas fa-wallet mr-3 opacity-70"></i> Payments
+                    <span class="ml-auto bg-pink-600 text-[10px] px-2 py-0.5 rounded-full text-white" id="payment-count">32</span>
+                </a>
+            </nav>
+
+            <div class="p-6 mt-auto border-t border-gray-100 space-y-6">
+                
+                <div class="flex items-center justify-between bg-white/5 p-3 rounded-2xl">
+                    <button onclick="toggleDarkMode()" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-pink-600/20 transition-all text-gray-600 hover:text-pink-600" title="Switch Theme">
+                        <i class="fas fa-moon text-lg"></i>
+                    </button>
+
+                    <div class="flex space-x-2 border-l border-gray-200 pl-3">
+                        <button onclick="switchLayout('left')" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-all text-gray-600 layout-btn-active" id="layout-left-btn" title="Sidebar Left">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+                        <button onclick="switchLayout('right')" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-all text-gray-600" id="layout-right-btn" title="Sidebar Right">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between px-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 flex items-center justify-center font-black text-white shadow-lg shadow-pink-600/20">AD</div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-tighter text-gray-900 dark-mode:text-white">Admin</p>
+                            <div class="flex items-center space-x-1">
+                                <div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+                                <p class="text-[8px] text-gray-500 uppercase font-bold">Online</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="relative w-10 h-10 rounded-xl bg-gradient-to-r from-red-500 to-pink-600 flex items-center justify-center hover:scale-105 transition-all shadow-md hover:shadow-lg group overflow-visible">
+                        <i class="fas fa-sign-out-alt text-sm" style="color: #ffffff"></i>
+                        
+                        <!-- Logout Tooltip -->
+                        <div class="absolute -top-9 left-1/2 transform -translate-x-1/2 bg-black/90 text-white text-xs font-medium px-3 py-1.5 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-50 backdrop-blur-sm">
+                            Logout
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-grow lg:ml-72 min-h-screen transition-all duration-500">
+            
+            <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex items-center justify-between transition-all dark-mode:bg-gray-900/80 dark-mode:border-gray-800">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 text-gray-600">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="text-xl font-black text-gray-900 uppercase tracking-tighter dark-mode:text-white" id="section-title">Admin Dashboard</h2>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <div class="hidden sm:flex bg-gradient-to-r from-pink-500 to-purple-600 px-4 py-2 rounded-xl items-center text-white space-x-2 shadow-md">
+                        <i class="fas fa-bolt text-xs"></i>
+                        <span class="text-[10px] font-black uppercase tracking-widest">Live Updates</span>
+                    </div>
+                    <button class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-gray-600 hover:text-pink-600 transition-all dark-mode:bg-gray-800 dark-mode:text-gray-400">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div id="content-area" class="p-6 md:p-10 space-y-8 animate-in">
+                
+                <!-- DASHBOARD SECTION -->
+                <div id="dashboard" class="section-content active-section">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                        <div class="bg-gradient-to-br from-white to-pink-50 p-6 rounded-2xl border border-pink-100 shadow-sm transition-transform hover:-translate-y-1 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex justify-between mb-4">
+                                <p class="text-xs font-semibold text-gray-600 dark-mode:text-gray-300">Monthly Bookings</p>
+                                <i class="fas fa-calendar-heart text-pink-500"></i>
+                            </div>
+                            <h4 class="text-3xl font-bold text-gray-800 dark-mode:text-white">18</h4>
+                            <div class="flex items-center mt-2 text-green-500 text-xs font-medium">
+                                <i class="fas fa-arrow-up mr-1"></i> 12% increase
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-white to-green-50 p-6 rounded-2xl border border-green-100 shadow-sm transition-transform hover:-translate-y-1 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex justify-between mb-4">
+                                <p class="text-xs font-semibold text-gray-600 dark-mode:text-gray-300">Total Revenue</p>
+                                <i class="fas fa-indian-rupee-sign text-green-500"></i>
+                            </div>
+                            <h4 class="text-3xl font-bold text-gray-800 dark-mode:text-white">₹8.4M</h4>
+                            <p class="text-xs text-gray-500 dark-mode:text-gray-400 font-medium mt-2">Pending: ₹1.2M</p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-white to-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm transition-transform hover:-translate-y-1 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex justify-between mb-4">
+                                <p class="text-xs font-semibold text-gray-600 dark-mode:text-gray-300">Vendor Status</p>
+                                <i class="fas fa-truck-loading text-blue-500"></i>
+                            </div>
+                            <h4 class="text-3xl font-bold text-gray-800 dark-mode:text-white">42</h4>
+                            <p class="text-xs text-blue-500 dark-mode:text-blue-400 font-medium mt-2">Active Crews</p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-white to-yellow-50 p-6 rounded-2xl border border-yellow-100 shadow-sm transition-transform hover:-translate-y-1 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex justify-between mb-4">
+                                <p class="text-xs font-semibold text-gray-600 dark-mode:text-gray-300">Satisfaction</p>
+                                <i class="fas fa-star text-yellow-500"></i>
+                            </div>
+                            <h4 class="text-3xl font-bold text-gray-800 dark-mode:text-white">4.9</h4>
+                            <p class="text-xs text-yellow-500 dark-mode:text-yellow-400 font-medium mt-2">500+ Reviews</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 mt-8">
+                        <div class="xl:col-span-2 bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800 dark-mode:text-white">Upcoming Wedding Schedule</h3>
+                                    <p class="text-xs text-gray-500 dark-mode:text-gray-400 font-medium mt-1">High-priority events</p>
+                                </div>
+                                <button class="bg-gradient-to-r from-pink-600 to-purple-600 text-white w-10 h-10 rounded-xl shadow hover:scale-110 transition-all">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left">
+                                    <thead class="text-xs uppercase font-medium text-gray-500 border-b border-gray-100 dark-mode:text-gray-400 dark-mode:border-gray-800">
+                                        <tr>
+                                            <th class="pb-4">Couple / Event</th>
+                                            <th class="pb-4">Location</th>
+                                            <th class="pb-4">Status</th>
+                                            <th class="pb-4 text-right">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-sm">
+                                        <tr class="hover:bg-gray-50 transition-colors border-b border-gray-100/50 dark-mode:hover:bg-gray-800 dark-mode:border-gray-800">
+                                            <td class="py-4">
+                                                <p class="font-medium text-gray-800 dark-mode:text-white">Rahul & Sneha</p>
+                                                <p class="text-xs text-gray-500 dark-mode:text-gray-400 mt-1">Feb 14, 2026 • Royal Theme</p>
+                                            </td>
+                                            <td class="py-4 text-gray-600 dark-mode:text-gray-300">ITC Grand Chola, Chennai</td>
+                                            <td class="py-4">
+                                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium dark-mode:bg-green-900/20 dark-mode:text-green-300">Confirmed</span>
+                                            </td>
+                                            <td class="py-4 text-right">
+                                                <button class="text-gray-400 hover:text-pink-600 dark-mode:hover:text-pink-400"><i class="fas fa-ellipsis-v"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 transition-colors dark-mode:hover:bg-gray-800">
+                                            <td class="py-4">
+                                                <p class="font-medium text-gray-800 dark-mode:text-white">Amit & Meera</p>
+                                                <p class="text-xs text-gray-500 dark-mode:text-gray-400 mt-1">Mar 22, 2026 • Beach Wedding</p>
+                                            </td>
+                                            <td class="py-4 text-gray-600 dark-mode:text-gray-300">Radisson Blu, Mahabs</td>
+                                            <td class="py-4">
+                                                <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-xs font-medium dark-mode:bg-orange-900/20 dark-mode:text-orange-300">Planning</span>
+                                            </td>
+                                            <td class="py-4 text-right">
+                                                <button class="text-gray-400 hover:text-pink-600 dark-mode:hover:text-pink-400"><i class="fas fa-ellipsis-v"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <h4 class="text-sm font-semibold text-pink-600 dark-mode:text-pink-400 mb-6">System Activity</h4>
+                            <div class="space-y-6">
+                                <div class="flex space-x-4">
+                                    <div class="w-1 bg-pink-500 rounded-full"></div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-800 dark-mode:text-white">New Booking Confirmed</p>
+                                        <p class="text-xs text-gray-500 dark-mode:text-gray-400 mt-1">Siddharth & Ananya • 2m ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-4">
+                                    <div class="w-1 bg-gray-300 rounded-full dark-mode:bg-gray-700"></div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-800 dark-mode:text-white">Vendor Payment Released</p>
+                                        <p class="text-xs text-gray-500 dark-mode:text-gray-400 mt-1">Vivid Frames Photo • 45m ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-4">
+                                    <div class="w-1 bg-gray-300 rounded-full dark-mode:bg-gray-700"></div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-800 dark-mode:text-white">Inquiry Received</p>
+                                        <p class="text-xs text-gray-500 dark-mode:text-gray-400 mt-1">Karthik Wedding • 1h ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-6 py-3 bg-pink-50 hover:bg-pink-100 rounded-xl text-xs font-medium text-pink-600 transition-all dark-mode:bg-pink-900/20 dark-mode:hover:bg-pink-900/30 dark-mode:text-pink-400">
+                                View All Logs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEDDINGS SECTION -->
+                <div id="weddings" class="section-content">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-2xl font-black uppercase tracking-tight text-gray-900 dark-mode:text-white">Wedding Management</h2>
+                            <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Manage all wedding events, schedules, and client details</p>
+                        </div>
+                        <button class="bg-gradient-to-r from-pink-600 to-purple-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center space-x-2 shadow-md">
+                            <i class="fas fa-plus"></i>
+                            <span class="text-sm font-medium">Add New Wedding</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-white to-pink-50 p-6 rounded-[2rem] border border-pink-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-pink-100 flex items-center justify-center dark-mode:bg-pink-900/20">
+                                    <i class="fas fa-calendar-check text-pink-600 text-xl dark-mode:text-pink-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600 dark-mode:text-gray-400">Total Weddings</p>
+                                    <p class="text-2xl font-black text-gray-900 dark-mode:text-white">24</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-blue-50 p-6 rounded-[2rem] border border-blue-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center dark-mode:bg-blue-900/20">
+                                    <i class="fas fa-hourglass-half text-blue-600 text-xl dark-mode:text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600 dark-mode:text-gray-400">Upcoming</p>
+                                    <p class="text-2xl font-black text-gray-900 dark-mode:text-white">8</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-green-50 p-6 rounded-[2rem] border border-green-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center dark-mode:bg-green-900/20">
+                                    <i class="fas fa-check-circle text-green-600 text-xl dark-mode:text-green-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600 dark-mode:text-gray-400">Completed</p>
+                                    <p class="text-2xl font-black text-gray-900 dark-mode:text-white">16</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-[2.5rem] border border-gray-100 overflow-hidden shadow-sm dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                        <div class="p-6 border-b border-gray-100 dark-mode:border-gray-800">
+                            <h3 class="text-lg font-bold text-gray-900 dark-mode:text-white">All Wedding Events</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 dark-mode:bg-gray-800">
+                                    <tr>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Couple</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Date</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Venue</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Budget</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Status</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 dark-mode:divide-gray-800">
+                                    <tr>
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mr-3 dark-mode:bg-pink-900/20">
+                                                    <i class="fas fa-heart text-pink-600 dark-mode:text-pink-400"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium text-gray-900 dark-mode:text-white">Raj & Priya</p>
+                                                    <p class="text-xs text-gray-600 dark-mode:text-gray-400">Traditional Theme</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Mar 15, 2026</td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Taj Coromandel, Chennai</td>
+                                        <td class="py-4 px-6 font-bold text-gray-900 dark-mode:text-white">₹25L</td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800 dark-mode:bg-yellow-900/20 dark-mode:text-yellow-300">Planning</span>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-gray-400 hover:text-pink-600 dark-mode:hover:text-pink-400 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-gray-400 hover:text-red-600 dark-mode:hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-6">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mr-3 dark-mode:bg-pink-900/20">
+                                                    <i class="fas fa-heart text-pink-600 dark-mode:text-pink-400"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium text-gray-900 dark-mode:text-white">Vikram & Anjali</p>
+                                                    <p class="text-xs text-gray-600 dark-mode:text-gray-400">Beach Wedding</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Feb 28, 2026</td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Radisson Blu, Goa</td>
+                                        <td class="py-4 px-6 font-bold text-gray-900 dark-mode:text-white">₹18L</td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 dark-mode:bg-green-900/20 dark-mode:text-green-300">Confirmed</span>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-gray-400 hover:text-pink-600 dark-mode:hover:text-pink-400 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-gray-400 hover:text-red-600 dark-mode:hover:text-red-400"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COUPLES SECTION -->
+                <div id="couples" class="section-content">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-2xl font-black uppercase tracking-tight text-gray-900 dark-mode:text-white">Couples Management</h2>
+                            <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Manage all couple profiles and their wedding details</p>
+                        </div>
+                        <button class="bg-gradient-to-r from-pink-600 to-purple-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center space-x-2 shadow-md">
+                            <i class="fas fa-user-plus"></i>
+                            <span class="text-sm font-medium">Add New Couple</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-white to-pink-50 p-6 rounded-[2rem] border border-pink-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-4 dark-mode:bg-pink-900/20">
+                                    <i class="fas fa-users text-pink-600 text-2xl dark-mode:text-pink-400"></i>
+                                </div>
+                                <p class="text-3xl font-black text-gray-900 dark-mode:text-white">48</p>
+                                <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Total Couples</p>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-blue-50 p-6 rounded-[2rem] border border-blue-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4 dark-mode:bg-blue-900/20">
+                                    <i class="fas fa-ring text-blue-600 text-2xl dark-mode:text-blue-400"></i>
+                                </div>
+                                <p class="text-3xl font-black text-gray-900 dark-mode:text-white">32</p>
+                                <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Married</p>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-green-50 p-6 rounded-[2rem] border border-green-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4 dark-mode:bg-green-900/20">
+                                    <i class="fas fa-calendar-alt text-green-600 text-2xl dark-mode:text-green-400"></i>
+                                </div>
+                                <p class="text-3xl font-black text-gray-900 dark-mode:text-white">16</p>
+                                <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Upcoming</p>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-yellow-50 p-6 rounded-[2rem] border border-yellow-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-4 dark-mode:bg-yellow-900/20">
+                                    <i class="fas fa-star text-yellow-600 text-2xl dark-mode:text-yellow-400"></i>
+                                </div>
+                                <p class="text-3xl font-black text-gray-900 dark-mode:text-white">4.9</p>
+                                <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Avg. Rating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-white to-gray-50 p-6 rounded-[2.5rem] border border-gray-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <h3 class="text-lg font-bold mb-6 text-gray-900 dark-mode:text-white">Recent Couple Profiles</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition-all dark-mode:bg-gray-800 dark-mode:hover:bg-gray-700">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center text-white font-bold mr-4">
+                                        R&S
+                                    </div>
+                                    <div class="flex-grow">
+                                        <p class="font-bold text-gray-900 dark-mode:text-white">Rahul & Sneha</p>
+                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Wedding: Feb 14, 2026</p>
+                                    </div>
+                                    <button class="text-pink-600 hover:text-pink-700 dark-mode:text-pink-400 dark-mode:hover:text-pink-300">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition-all dark-mode:bg-gray-800 dark-mode:hover:bg-gray-700">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold mr-4">
+                                        A&P
+                                    </div>
+                                    <div class="flex-grow">
+                                        <p class="font-bold text-gray-900 dark-mode:text-white">Arjun & Priya</p>
+                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Wedding: Mar 22, 2026</p>
+                                    </div>
+                                    <button class="text-pink-600 hover:text-pink-700 dark-mode:text-pink-400 dark-mode:hover:text-pink-300">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-gray-50 p-6 rounded-[2.5rem] border border-gray-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <h3 class="text-lg font-bold mb-6 text-gray-900 dark-mode:text-white">Quick Actions</h3>
+                            <div class="space-y-3">
+                                <button class="w-full p-4 rounded-xl bg-pink-50 hover:bg-pink-100 transition-all flex items-center text-gray-900 dark-mode:bg-pink-900/20 dark-mode:hover:bg-pink-900/30 dark-mode:text-white">
+                                    <i class="fas fa-envelope text-pink-600 mr-3 dark-mode:text-pink-400"></i>
+                                    <span>Send Anniversary Wishes</span>
+                                </button>
+                                <button class="w-full p-4 rounded-xl bg-blue-50 hover:bg-blue-100 transition-all flex items-center text-gray-900 dark-mode:bg-blue-900/20 dark-mode:hover:bg-blue-900/30 dark-mode:text-white">
+                                    <i class="fas fa-calendar-check text-blue-600 mr-3 dark-mode:text-blue-400"></i>
+                                    <span>Schedule Follow-up</span>
+                                </button>
+                                <button class="w-full p-4 rounded-xl bg-green-50 hover:bg-green-100 transition-all flex items-center text-gray-900 dark-mode:bg-green-900/20 dark-mode:hover:bg-green-900/30 dark-mode:text-white">
+                                    <i class="fas fa-gift text-green-600 mr-3 dark-mode:text-green-400"></i>
+                                    <span>Send Special Offers</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VENDORS SECTION -->
+                <div id="vendors" class="section-content">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-2xl font-black uppercase tracking-tight text-gray-900 dark-mode:text-white">Vendors Management</h2>
+                            <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Manage photographers, caterers, decorators, and all service providers</p>
+                        </div>
+                        <button class="bg-gradient-to-r from-pink-600 to-purple-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center space-x-2 shadow-md">
+                            <i class="fas fa-plus"></i>
+                            <span class="text-sm font-medium">Add Vendor</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-pink-500 to-purple-600 text-white p-6 rounded-[2rem] shadow-md">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">Photographers</p>
+                                    <p class="text-3xl font-black mt-2">12</p>
+                                </div>
+                                <i class="fas fa-camera text-2xl opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-500 to-cyan-600 text-white p-6 rounded-[2rem] shadow-md">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">Caterers</p>
+                                    <p class="text-3xl font-black mt-2">8</p>
+                                </div>
+                                <i class="fas fa-utensils text-2xl opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-500 to-emerald-600 text-white p-6 rounded-[2rem] shadow-md">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">Decorators</p>
+                                    <p class="text-3xl font-black mt-2">6</p>
+                                </div>
+                                <i class="fas fa-palette text-2xl opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white p-6 rounded-[2rem] shadow-md">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm font-medium opacity-90">Makeup Artists</p>
+                                    <p class="text-3xl font-black mt-2">10</p>
+                                </div>
+                                <i class="fas fa-spa text-2xl opacity-80"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-[2.5rem] border border-gray-100 p-6 shadow-sm dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                        <h3 class="text-lg font-bold mb-6 text-gray-900 dark-mode:text-white">Vendor Directory</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="p-5 rounded-2xl border border-gray-100 hover:border-pink-300 transition-all bg-white dark-mode:border-gray-800 dark-mode:hover:border-pink-700 dark-mode:bg-gray-800">
+                                <div class="flex items-start mb-4">
+                                    <div class="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center mr-4 dark-mode:bg-blue-900/20">
+                                        <i class="fas fa-camera-retro text-blue-600 text-xl dark-mode:text-blue-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-900 dark-mode:text-white">Vivid Frames Studio</p>
+                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Photography</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600 dark-mode:text-gray-400">Rating: 4.8/5</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold dark-mode:bg-green-900/20 dark-mode:text-green-300">Available</span>
+                                </div>
+                            </div>
+                            <div class="p-5 rounded-2xl border border-gray-100 hover:border-pink-300 transition-all bg-white dark-mode:border-gray-800 dark-mode:hover:border-pink-700 dark-mode:bg-gray-800">
+                                <div class="flex items-start mb-4">
+                                    <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center mr-4 dark-mode:bg-green-900/20">
+                                        <i class="fas fa-utensils text-green-600 text-xl dark-mode:text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-900 dark-mode:text-white">Royal Catering</p>
+                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Food & Beverages</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600 dark-mode:text-gray-400">Rating: 4.9/5</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-bold dark-mode:bg-green-900/20 dark-mode:text-green-300">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAYMENTS SECTION -->
+                <div id="payments" class="section-content">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-2xl font-black uppercase tracking-tight text-gray-900 dark-mode:text-white">Payments & Finance</h2>
+                            <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-1">Track all payments, invoices, and financial transactions</p>
+                        </div>
+                        <button class="bg-gradient-to-r from-pink-600 to-purple-600 text-white px-6 py-3 rounded-xl hover:shadow-lg transition-all flex items-center space-x-2 shadow-md">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span class="text-sm font-medium">Generate Invoice</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-white to-green-50 p-6 rounded-[2rem] border border-green-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-medium text-gray-600 dark-mode:text-gray-400">Total Revenue</p>
+                                <i class="fas fa-rupee-sign text-green-500 text-xl"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 dark-mode:text-white">₹84.2L</p>
+                            <div class="flex items-center mt-2 text-green-500 text-sm">
+                                <i class="fas fa-arrow-up mr-1"></i>
+                                <span>18% increase</span>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-yellow-50 p-6 rounded-[2rem] border border-yellow-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-medium text-gray-600 dark-mode:text-gray-400">Pending Payments</p>
+                                <i class="fas fa-clock text-yellow-500 text-xl"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 dark-mode:text-white">₹12.8L</p>
+                            <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-2">8 invoices pending</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-white to-blue-50 p-6 rounded-[2rem] border border-blue-100 dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-medium text-gray-600 dark-mode:text-gray-400">Vendor Payments</p>
+                                <i class="fas fa-truck text-blue-500 text-xl"></i>
+                            </div>
+                            <p class="text-3xl font-bold text-gray-900 dark-mode:text-white">₹32.5L</p>
+                            <p class="text-sm text-gray-600 dark-mode:text-gray-400 mt-2">This month</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-[2.5rem] border border-gray-100 overflow-hidden shadow-sm dark-mode:from-gray-900 dark-mode:to-gray-800 dark-mode:border-gray-800">
+                        <div class="p-6 border-b border-gray-100 dark-mode:border-gray-800">
+                            <h3 class="text-lg font-bold text-gray-900 dark-mode:text-white">Recent Transactions</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 dark-mode:bg-gray-800">
+                                    <tr>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Invoice #</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Client</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Date</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Amount</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Status</th>
+                                        <th class="py-4 px-6 text-left text-xs font-medium text-gray-600 uppercase tracking-wider dark-mode:text-gray-400">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 dark-mode:divide-gray-800">
+                                    <tr>
+                                        <td class="py-4 px-6 font-mono text-gray-900 dark-mode:text-white">INV-2026-001</td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Raj & Priya</td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Jan 15, 2026</td>
+                                        <td class="py-4 px-6 font-bold text-gray-900 dark-mode:text-white">₹5,00,000</td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 dark-mode:bg-green-900/20 dark-mode:text-green-300">Paid</span>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-blue-600 hover:text-blue-700 mr-3 dark-mode:text-blue-400 dark-mode:hover:text-blue-300"><i class="fas fa-download"></i></button>
+                                            <button class="text-gray-400 hover:text-pink-600 dark-mode:hover:text-pink-400"><i class="fas fa-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-6 font-mono text-gray-900 dark-mode:text-white">INV-2026-002</td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Vikram & Anjali</td>
+                                        <td class="py-4 px-6 text-gray-700 dark-mode:text-gray-300">Jan 18, 2026</td>
+                                        <td class="py-4 px-6 font-bold text-gray-900 dark-mode:text-white">₹3,50,000</td>
+                                        <td class="py-4 px-6">
+                                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800 dark-mode:bg-yellow-900/20 dark-mode:text-yellow-300">Pending</span>
+                                        </td>
+                                        <td class="py-4 px-6">
+                                            <button class="text-blue-600 hover:text-blue-700 mr-3 dark-mode:text-blue-400 dark-mode:hover:text-blue-300"><i class="fas fa-download"></i></button>
+                                            <button class="text-gray-400 hover:text-pink-600 dark-mode:hover:text-pink-400"><i class="fas fa-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize counts
+        document.getElementById('wedding-count').textContent = '8';
+        document.getElementById('couple-count').textContent = '48';
+        document.getElementById('vendor-count').textContent = '42';
+        document.getElementById('payment-count').textContent = '32';
+
+        // Set initial active layout button
+        document.getElementById('layout-left-btn').classList.add('layout-btn-active');
+
+        // Layout Switcher Logic
+        function switchLayout(dir) {
+            const body = document.querySelector('.flex-container');
+            const leftBtn = document.getElementById('layout-left-btn');
+            const rightBtn = document.getElementById('layout-right-btn');
+            
+            if(dir === 'left') {
+                body.classList.remove('layout-right');
+                body.classList.add('layout-left');
+                leftBtn.classList.add('layout-btn-active');
+                rightBtn.classList.remove('layout-btn-active');
+            } else {
+                body.classList.remove('layout-left');
+                body.classList.add('layout-right');
+                rightBtn.classList.add('layout-btn-active');
+                leftBtn.classList.remove('layout-btn-active');
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Moon Icon Dark Mode Logic
+        function toggleDarkMode() {
+            const html = document.getElementById('main-html');
+            const moonIcon = document.querySelector('[title="Switch Theme"] i');
+            
+            html.classList.toggle('dark-mode');
+            
+            // Toggle moon/sun icon
+            if(moonIcon.classList.contains('fa-moon')) {
+                moonIcon.classList.remove('fa-moon');
+                moonIcon.classList.add('fa-sun');
+                moonIcon.parentElement.setAttribute('title', 'Light Mode');
+            } else {
+                moonIcon.classList.remove('fa-sun');
+                moonIcon.classList.add('fa-moon');
+                moonIcon.parentElement.setAttribute('title', 'Dark Mode');
+            }
+        }
+
+        // Logout Function
+        function logout() {
+            if(confirm('Are you sure you want to logout?')) {
+                // Show logout animation
+                const logoutBtn = document.querySelector('[onclick="logout()"]');
+                logoutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                logoutBtn.disabled = true;
+                
+                // Simulate logout process
+                setTimeout(() => {
+                    alert('Logged out successfully! Redirecting to login page...');
+                    window.location.href = 'login.html'; // Change this to your actual login page
+                }, 1000);
+            }
+        }
+
+        // Section Loader
+        function showSection(sectionId) {
+            const titleMap = {
+                'dashboard': 'Admin Dashboard',
+                'weddings': 'Wedding Management',
+                'couples': 'Couples Management',
+                'vendors': 'Vendors & Crews',
+                'payments': 'Payments & Finance'
+            };
+            
+            // Update section title
+            document.getElementById('section-title').innerText = titleMap[sectionId];
+            
+            // Update active navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('sidebar-active');
+                item.classList.add('text-gray-600');
+            });
+            document.getElementById('nav-' + sectionId).classList.add('sidebar-active');
+            document.getElementById('nav-' + sectionId).classList.remove('text-gray-600');
+            
+            // Show selected section content
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            document.getElementById(sectionId).classList.add('active-section');
+            
+            // Close mobile menu if open
+            if(window.innerWidth < 1024) toggleMobileMenu();
+        }
+    </script>
+</body>
+</html>
